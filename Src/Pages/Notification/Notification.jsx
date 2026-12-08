@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import "./Notifications.css";
+import "./Notification.css";
 
 const initialNotifications = [
   {

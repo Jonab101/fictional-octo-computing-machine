@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import "./style.css";
+import { Link } from "react-router-dom";
+import "./HomePage.css";
 
 
 /* =========================================
@@ -60,13 +61,13 @@ function Header() {
 
                     <div className="nav-buttons">
 
-                        <a href="login.html" className="login-btn">
+                        <Link to="/login" className="login-btn">
                             Login
-                        </a>
+                        </Link>
 
-                        <a href="register.html" className="register-btn">
+                        <Link to="/register" className="register-btn">
                             Get Started
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -108,19 +109,19 @@ function Hero() {
 
                     <div className="hero-buttons">
 
-                        <a
-                            href="register.html?type=giver"
+                        <Link
+                            to="/register?type=giver"
                             className="primary-btn"
                         >
                             Give Money →
-                        </a>
+                        </Link>
 
-                        <a
-                            href="register.html?type=receiver"
+                        <Link
+                            to="/register?type=receiver"
                             className="secondary-btn"
                         >
                             Receive Support
-                        </a>
+                        </Link>
 
                     </div>
 
@@ -1087,7 +1088,7 @@ function Footer() {
    MAIN APP COMPONENT
 ========================================= */
 
-function App() {
+function HomePage() {
 
     return (
         <>

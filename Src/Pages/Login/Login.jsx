@@ -1,5 +1,8 @@
 
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import FormField from "../../Components/FormField.jsx";
+import PasswordInput from "../../Components/PasswordInput.jsx";
 import "./Login.css";
 
 function Login() {
@@ -30,10 +33,10 @@ function Login() {
 
       <div className="login-left">
         <div className="login-brand">
-          <a href="/" className="login-logo">
+          <Link to="/" className="login-logo">
             <span className="login-logo-icon">G</span>
             <span>GIVEAWAY</span>
-          </a>
+          </Link>
         </div>
 
         <div className="login-welcome">
@@ -77,10 +80,10 @@ function Login() {
       <div className="login-right">
 
         <div className="login-mobile-logo">
-          <a href="/">
+          <Link to="/">
             <span className="login-logo-icon">G</span>
             GIVEAWAY
-          </a>
+          </Link>
         </div>
 
         <div className="login-form-wrapper">
@@ -93,11 +96,7 @@ function Login() {
 
           <form onSubmit={handleLogin}>
 
-            <div className="login-form-group">
-              <label htmlFor="login-identifier">
-                Email Address or Phone Number
-              </label>
-
+            <FormField id="login-identifier" label="Email Address or Phone Number" className="login-form-group">
               <div className="login-input-box">
                 <span className="login-input-icon">✉</span>
 
@@ -111,40 +110,21 @@ function Login() {
                   required
                 />
               </div>
-            </div>
+            </FormField>
 
-            <div className="login-form-group">
+            <FormField id="login-password" label="Password" className="login-form-group">
               <div className="login-password-label">
-                <label htmlFor="login-password">Password</label>
-
-                <a href="/forgot-password">
+                <Link to="/forgot-password">
                   Forgot Password?
-                </a>
+                </Link>
               </div>
 
               <div className="login-input-box">
                 <span className="login-input-icon">🔒</span>
 
-                <input
-                  id="login-password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                  required
-                />
-
-                <button
-                  type="button"
-                  className="login-show-password"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? "Hide" : "Show"}
-                </button>
+                <PasswordInput id="login-password" value={password} onChange={(e) => setPassword(e.target.value)} visible={showPassword} onToggle={() => setShowPassword(!showPassword)} placeholder="Enter your password" autoComplete="current-password" buttonClassName="login-show-password" />
               </div>
-            </div>
+            </FormField>
 
             <div className="login-options">
               <label className="login-remember">
@@ -191,7 +171,7 @@ function Login() {
 
           <div className="login-register">
             Don't have an account?
-            <a href="/register"> Create an Account</a>
+            <Link to="/register"> Create an Account</Link>
           </div>
 
           <div className="login-security">
@@ -206,11 +186,11 @@ function Login() {
         </div>
 
         <div className="login-bottom-links">
-          <a href="/privacy">Privacy Policy</a>
+          <Link to="/privacy">Privacy Policy</Link>
           <span>•</span>
-          <a href="/terms">Terms & Conditions</a>
+          <Link to="/terms">Terms & Conditions</Link>
           <span>•</span>
-          <a href="/contact">Support</a>
+          <Link to="/contact">Support</Link>
         </div>
 
       </div>

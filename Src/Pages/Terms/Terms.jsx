@@ -1,5 +1,4 @@
 import React from "react";
-import "./Terms.css";
 
 const termsSections = [
   { id: "introduction", title: "1. Introduction" },

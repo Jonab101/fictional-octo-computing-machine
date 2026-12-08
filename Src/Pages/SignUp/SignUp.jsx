@@ -1,6 +1,9 @@
 
 import React, { useState } from "react";
-import "./Register.css";
+import { Link } from "react-router-dom";
+import FormField from "../../Components/FormField.jsx";
+import PasswordInput from "../../Components/PasswordInput.jsx";
+import "./SignUp.css";
 
 function Register() {
   const [formData, setFormData] = useState({
@@ -63,10 +66,10 @@ function Register() {
       {/* LEFT SIDE */}
       <div className="register-left">
 
-        <a href="/" className="register-brand">
+        <Link to="/" className="register-brand">
           <span className="register-brand-icon">G</span>
           GIVEAWAY
-        </a>
+        </Link>
 
         <div className="register-left-content">
 
@@ -122,10 +125,10 @@ function Register() {
       <div className="register-right">
 
         <div className="register-mobile-brand">
-          <a href="/">
+          <Link to="/">
             <span className="register-brand-icon">G</span>
             GIVEAWAY
-          </a>
+          </Link>
         </div>
 
         <div className="register-form-wrapper">
@@ -141,9 +144,7 @@ function Register() {
           <form onSubmit={handleSubmit}>
 
             {/* ACCOUNT TYPE */}
-            <div className="register-form-group">
-              <label htmlFor="accountType">Account Type</label>
-
+            <FormField id="accountType" label="Account Type" className="register-form-group">
               <select
                 id="accountType"
                 name="accountType"
@@ -155,14 +156,12 @@ function Register() {
                 <option value="organisation">Organisation Account</option>
                 <option value="business">Business / Sponsor Account</option>
               </select>
-            </div>
+            </FormField>
 
             {/* NAME FIELDS */}
             <div className="register-form-row">
 
-              <div className="register-form-group">
-                <label htmlFor="firstName">First Name</label>
-
+              <FormField id="firstName" label="First Name" className="register-form-group">
                 <input
                   id="firstName"
                   type="text"
@@ -173,11 +172,9 @@ function Register() {
                   autoComplete="given-name"
                   required
                 />
-              </div>
+              </FormField>
 
-              <div className="register-form-group">
-                <label htmlFor="lastName">Last Name</label>
-
+              <FormField id="lastName" label="Last Name" className="register-form-group">
                 <input
                   id="lastName"
                   type="text"
@@ -188,14 +185,12 @@ function Register() {
                   autoComplete="family-name"
                   required
                 />
-              </div>
+              </FormField>
 
             </div>
 
             {/* EMAIL */}
-            <div className="register-form-group">
-              <label htmlFor="email">Email Address</label>
-
+            <FormField id="email" label="Email Address" className="register-form-group">
               <input
                 id="email"
                 type="email"
@@ -206,12 +201,10 @@ function Register() {
                 autoComplete="email"
                 required
               />
-            </div>
+            </FormField>
 
             {/* PHONE */}
-            <div className="register-form-group">
-              <label htmlFor="phone">Phone Number</label>
-
+            <FormField id="phone" label="Phone Number" className="register-form-group">
               <input
                 id="phone"
                 type="tel"
@@ -222,12 +215,10 @@ function Register() {
                 autoComplete="tel"
                 required
               />
-            </div>
+            </FormField>
 
             {/* DATE OF BIRTH */}
-            <div className="register-form-group">
-              <label htmlFor="dateOfBirth">Date of Birth</label>
-
+            <FormField id="dateOfBirth" label="Date of Birth" className="register-form-group" hint="You must be at least 18 years old to register.">
               <input
                 id="dateOfBirth"
                 type="date"
@@ -238,77 +229,21 @@ function Register() {
                 required
               />
 
-              <small>
-                You must be at least 18 years old to register.
-              </small>
-            </div>
+            </FormField>
 
             {/* PASSWORD */}
-            <div className="register-form-group">
-              <label htmlFor="password">Create Password</label>
-
+            <FormField id="password" label="Create Password" className="register-form-group" hint="Use at least 8 characters. A longer, unique password is recommended.">
               <div className="register-password-wrapper">
-
-                <input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  placeholder="Create a strong password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  autoComplete="new-password"
-                  minLength={8}
-                  required
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? "Hide" : "Show"}
-                </button>
-
+                <PasswordInput id="password" name="password" value={formData.password} onChange={handleChange} visible={showPassword} onToggle={() => setShowPassword(!showPassword)} placeholder="Create a strong password" minLength={8} />
               </div>
-
-              <small>
-                Use at least 8 characters. A longer, unique password is recommended.
-              </small>
-            </div>
+            </FormField>
 
             {/* CONFIRM PASSWORD */}
-            <div className="register-form-group">
-              <label htmlFor="confirmPassword">
-                Confirm Password
-              </label>
-
+            <FormField id="confirmPassword" label="Confirm Password" className="register-form-group">
               <div className="register-password-wrapper">
-
-                <input
-                  id="confirmPassword"
-                  type={showConfirmPassword ? "text" : "password"}
-                  name="confirmPassword"
-                  placeholder="Re-enter your password"
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  autoComplete="new-password"
-                  required
-                />
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setShowConfirmPassword(!showConfirmPassword)
-                  }
-                  aria-label={
-                    showConfirmPassword ? "Hide password" : "Show password"
-                  }
-                >
-                  {showConfirmPassword ? "Hide" : "Show"}
-                </button>
-
+                <PasswordInput id="confirmPassword" name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} visible={showConfirmPassword} onToggle={() => setShowConfirmPassword(!showConfirmPassword)} placeholder="Re-enter your password" />
               </div>
-            </div>
+            </FormField>
 
             {/* TERMS */}
             <label className="register-terms">
@@ -320,9 +255,9 @@ function Register() {
 
               <span>
                 I agree to the{" "}
-                <a href="/terms">Terms and Conditions</a>
+              <Link to="/terms">Terms and Conditions</Link>
                 {" "}and{" "}
-                <a href="/privacy">Privacy Policy</a>.
+                <Link to="/privacy">Privacy Policy</Link>.
               </span>
             </label>
 
@@ -346,7 +281,7 @@ function Register() {
 
           <div className="register-login">
             Already have an account?
-            <a href="/login"> Sign In</a>
+            <Link to="/login"> Sign In</Link>
           </div>
 
           <div className="register-security">
@@ -360,11 +295,11 @@ function Register() {
         </div>
 
         <div className="register-bottom-links">
-          <a href="/privacy">Privacy Policy</a>
+          <Link to="/privacy">Privacy Policy</Link>
           <span>•</span>
-          <a href="/terms">Terms & Conditions</a>
+          <Link to="/terms">Terms & Conditions</Link>
           <span>•</span>
-          <a href="/contact">Support</a>
+          <Link to="/contact">Support</Link>
         </div>
 
       </div>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./Contact.css";
+import "./ContactUs.css";
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
