@@ -29,6 +29,8 @@ The registration integration test uses a dedicated local MongoDB database named 
 
 Authentication uses `JWT_ACCESS_SECRET` (at least 32 bytes in production), `JWT_ACCESS_EXPIRES_IN` (default `15m`), and `REFRESH_TOKEN_EXPIRES_IN` (default `7d`). Configure refresh cookie options with `REFRESH_COOKIE_NAME`, `REFRESH_COOKIE_SECURE`, `REFRESH_COOKIE_SAME_SITE`, `REFRESH_COOKIE_PATH`, and optionally `REFRESH_COOKIE_DOMAIN`. `CLIENT_URL` is a comma-separated exact origin allowlist; credentialed CORS is enabled for those origins. See [authentication security notes](./docs/authentication.md).
 
+Email verification uses the development adapter by default outside production. Set `EMAIL_PROVIDER=smtp`, the `SMTP_*` credentials, `EMAIL_FROM`, and an HTTPS `EMAIL_VERIFICATION_URL` for production. Verification tokens expire after 24 hours by default. See [email verification notes](./docs/email-verification.md).
+
 ## Endpoints
 
 - `GET /` — API availability

@@ -4,7 +4,7 @@ node_modules/
 # Local environment files and secrets
 .env
 .env.*
-!.env.example
+.env.example
 
 # Build output and tool caches
 dist/
@@ -51,3 +51,4 @@ Desktop.ini
 
 # Accidental nested clone in this workspace
 ~/
+.env.example

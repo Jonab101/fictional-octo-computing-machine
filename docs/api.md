@@ -71,6 +71,76 @@ Invalid or unsupported request fields return HTTP 400 with field-specific `error
 
 Unexpected storage failures return a generic HTTP 500 message without database details or stack traces.
 
+In non-production with the development email adapter, the registration response also includes `data.developmentVerificationUrl` for local verification tests. Production responses never include verification links or tokens. If email delivery fails, registration remains successful and the response instructs the user to resend.
+
+## `POST /api/v1/auth/verify-email`
+
+Request:
+
+```json
+{"token":"<43-character-verification-token>"}
+```
+
+On success, HTTP 200 consumes the single-use token and verifies the email:
+
+```json
+{"success":true,"message":"Email verified successfully","data":null}
+```
+
+Invalid, expired, or already consumed tokens return HTTP 400 with the same response. Verification attempts are limited to 10 per IP per 15 minutes.
+
+## `POST /api/v1/auth/resend-verification`
+
+Request:
+
+```json
+{"email":"ada@example.test"}
+```
+
+Returns the same HTTP 200 response whether the account is missing, already verified, pending, or email delivery fails:
+
+```json
+{"success":true,"message":"If the account exists and needs verification, a verification email has been sent.","data":{}}
+```
+
+In non-production with the development adapter, pending accounts also receive a `data.developmentVerificationUrl` for local testing. Resend is limited to 5 requests per IP per 15 minutes and replaces any previous token for that user.
+
+## `POST /api/v1/auth/forgot-password`
+
+Request:
+
+```json
+{"email":"ada@example.test"}
+```
+
+Returns HTTP 200 with the same response whether the account is missing, unverified, disallowed, eligible, or email delivery fails:
+
+```json
+{"success":true,"message":"If an eligible account exists for that email, password reset instructions have been sent.","data":{}}
+```
+
+An eligible account must have a verified email and `ACTIVE` account status. Outside production with the development email adapter, an eligible account also receives `data.developmentPasswordResetUrl` for local testing. Production never returns reset links or tokens. Requests are limited to 5 per IP per 15 minutes. A new request replaces any previous reset token. If delivery fails, submit another forgot-password request to replace the token and retry.
+
+## `POST /api/v1/auth/reset-password`
+
+Request:
+
+```json
+{
+  "token":"<43-character-reset-token>",
+  "password":"a-new-fictitious-passphrase",
+  "confirmPassword":"a-new-fictitious-passphrase"
+}
+```
+
+Passwords must have at least 8 characters, match, and fit bcrypt's 72-byte limit. A valid, unused token updates the password, consumes the token, revokes every active session, invalidates outstanding reset tokens, and clears the refresh cookie. Users must log in again. Invalid, expired, reused, or disallowed-account tokens return HTTP 400:
+
+```json
+{"success":false,"message":"Password reset token is invalid or expired","errors":[]}
+```
+
+Reset tokens expire after 1 hour by default (`PASSWORD_RESET_TOKEN_TTL`). Reset attempts are limited to 10 per IP per 15 minutes.
+
 ## `POST /api/v1/auth/login`
 
 Request:

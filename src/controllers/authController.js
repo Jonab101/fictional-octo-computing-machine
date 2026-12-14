@@ -1,9 +1,18 @@
 import bcrypt from 'bcryptjs';
 import { randomBytes } from 'node:crypto';
 import AuthSession from '../models/AuthSession.js';
+import EmailVerificationToken from '../models/EmailVerificationToken.js';
+import PasswordResetToken from '../models/PasswordResetToken.js';
 import User from '../models/User.js';
 import { AUTH_CONFIG } from '../config/authConfig.js';
-import { validateLoginPayload, validateRegistrationPayload } from '../validators/authValidator.js';
+import {
+  validateLoginPayload,
+  validateForgotPasswordPayload,
+  validateRegistrationPayload,
+  validateResendVerificationPayload,
+  validateResetPasswordPayload,
+  validateVerifyEmailPayload,
+} from '../validators/authValidator.js';
 import {
   createAccessToken,
   createRefreshToken,
@@ -11,6 +20,14 @@ import {
   hashRefreshToken,
 } from '../utils/authTokens.js';
 import { toSafeUserProfile } from '../utils/userResponse.js';
+import {
+  emailVerificationService,
+  hashEmailVerificationToken,
+} from '../services/emailVerificationService.js';
+import {
+  hashPasswordResetToken,
+  passwordResetService,
+} from '../services/passwordResetService.js';
 
 const BCRYPT_ROUNDS = 12;
 const DUMMY_PASSWORD_HASH = await bcrypt.hash(randomBytes(32).toString('base64url'), BCRYPT_ROUNDS);
@@ -51,11 +68,20 @@ export async function register(req, res) {
 
     const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
     const user = await User.create({ ...registration, passwordHash });
+    const verification = await emailVerificationService.issue(user);
 
     return res.status(201).json({
       success: true,
-      message: 'Account registered successfully',
-      data: { user: toSafeUserProfile(user) },
+      message: verification.sent
+        ? 'Account registered. Check your email to verify it.'
+        : 'Account registered. Verification email could not be delivered; request another email to retry.',
+      data: {
+        user: toSafeUserProfile(user),
+        emailVerificationRequired: true,
+        ...(verification.developmentVerificationUrl
+          ? { developmentVerificationUrl: verification.developmentVerificationUrl }
+          : {}),
+      },
     });
   } catch (error) {
     if (error?.code === 11000) return conflictResponse(res);
@@ -238,6 +264,197 @@ export async function logoutAll(req, res) {
     return res.status(503).json({
       success: false,
       message: 'Unable to complete logout right now',
+      errors: [],
+    });
+  }
+}
+
+function invalidVerificationResponse(res) {
+  return res.status(400).json({
+    success: false,
+    message: 'Verification token is invalid or expired',
+    errors: [],
+  });
+}
+
+export async function verifyEmail(req, res) {
+  const result = validateVerifyEmailPayload(req.body);
+  if (!result.success) return invalidVerificationResponse(res);
+
+  try {
+    const now = new Date();
+    const token = await EmailVerificationToken.findOneAndUpdate({
+      tokenHash: hashEmailVerificationToken(result.data.token),
+      usedAt: null,
+      expiresAt: { $gt: now },
+    }, {
+      $set: { usedAt: now },
+    }, { returnDocument: 'after' });
+
+    if (!token) return invalidVerificationResponse(res);
+
+    const updated = await User.updateOne(
+      { _id: token.user, emailVerified: false },
+      { $set: { emailVerified: true } },
+    );
+    if (updated.modifiedCount === 0) {
+      const alreadyVerified = await User.exists({ _id: token.user, emailVerified: true });
+      if (!alreadyVerified) return invalidVerificationResponse(res);
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Email verified successfully',
+      data: null,
+    });
+  } catch {
+    return res.status(503).json({
+      success: false,
+      message: 'Email verification is temporarily unavailable',
+      errors: [],
+    });
+  }
+}
+
+function resendAcceptedResponse(res, developmentVerificationUrl) {
+  return res.status(200).json({
+    success: true,
+    message: 'If the account exists and needs verification, a verification email has been sent.',
+    data: {
+      ...(developmentVerificationUrl ? { developmentVerificationUrl } : {}),
+    },
+  });
+}
+
+export async function resendVerification(req, res) {
+  const result = validateResendVerificationPayload(req.body);
+  if (!result.success) {
+    return res.status(400).json({
+      success: false,
+      message: 'A valid email address is required',
+      errors: formatValidationErrors(result.error.issues),
+    });
+  }
+
+  try {
+    const user = await User.findOne({ email: result.data.email }).select('_id email emailVerified');
+    if (!user || user.emailVerified) return resendAcceptedResponse(res);
+
+    const verification = await emailVerificationService.issue(user);
+    return resendAcceptedResponse(res, verification.developmentVerificationUrl);
+  } catch {
+    // Keep the response identical for missing users and delivery/storage failures.
+    return resendAcceptedResponse(res);
+  }
+}
+
+function forgotPasswordAcceptedResponse(res, developmentPasswordResetUrl) {
+  return res.status(200).json({
+    success: true,
+    message: 'If an eligible account exists for that email, password reset instructions have been sent.',
+    data: {
+      ...(developmentPasswordResetUrl ? { developmentPasswordResetUrl } : {}),
+    },
+  });
+}
+
+export async function forgotPassword(req, res) {
+  const result = validateForgotPasswordPayload(req.body);
+  if (!result.success) {
+    return res.status(400).json({
+      success: false,
+      message: 'A valid email address is required',
+      errors: formatValidationErrors(result.error.issues),
+    });
+  }
+
+  try {
+    const user = await User.findOne({
+      email: result.data.email,
+      emailVerified: true,
+      accountStatus: 'ACTIVE',
+    }).select('_id email');
+    if (!user) return forgotPasswordAcceptedResponse(res);
+
+    const delivery = await passwordResetService.issue(user);
+    return forgotPasswordAcceptedResponse(res, delivery.developmentPasswordResetUrl);
+  } catch {
+    // Keep account lookup and email/storage errors indistinguishable to callers.
+    return forgotPasswordAcceptedResponse(res);
+  }
+}
+
+function invalidPasswordResetResponse(res) {
+  return res.status(400).json({
+    success: false,
+    message: 'Password reset token is invalid or expired',
+    errors: [],
+  });
+}
+
+export async function resetPassword(req, res) {
+  const result = validateResetPasswordPayload(req.body);
+  if (!result.success) {
+    return res.status(400).json({
+      success: false,
+      message: 'Password reset details are invalid',
+      errors: formatValidationErrors(result.error.issues),
+    });
+  }
+
+  try {
+    const now = new Date();
+    const tokenHash = hashPasswordResetToken(result.data.token);
+    const candidate = await PasswordResetToken.findOne({
+      tokenHash,
+      usedAt: null,
+      expiresAt: { $gt: now },
+    }).select('_id user').lean();
+    if (!candidate) return invalidPasswordResetResponse(res);
+
+    const user = await User.findOne({
+      _id: candidate.user,
+      emailVerified: true,
+      accountStatus: 'ACTIVE',
+    }).select('_id');
+    if (!user) return invalidPasswordResetResponse(res);
+
+    const passwordHash = await bcrypt.hash(result.data.password, BCRYPT_ROUNDS);
+    const consumed = await PasswordResetToken.findOneAndUpdate({
+      _id: candidate._id,
+      tokenHash,
+      usedAt: null,
+      expiresAt: { $gt: new Date() },
+    }, {
+      $set: { usedAt: new Date() },
+    }, { returnDocument: 'after' });
+    if (!consumed) return invalidPasswordResetResponse(res);
+
+    const resetAt = new Date();
+    await AuthSession.updateMany({ user: consumed.user, revokedAt: null }, {
+      $set: { revokedAt: resetAt, revokedReason: 'PASSWORD_RESET' },
+    });
+    const updated = await User.updateOne({
+      _id: consumed.user,
+      emailVerified: true,
+      accountStatus: 'ACTIVE',
+    }, { $set: { passwordHash } });
+    if (updated.modifiedCount !== 1) return invalidPasswordResetResponse(res);
+
+    await PasswordResetToken.updateMany({ user: consumed.user, usedAt: null }, {
+      $set: { usedAt: resetAt },
+    });
+
+    res.clearCookie(AUTH_CONFIG.cookie.name, AUTH_CONFIG.cookie);
+    return res.status(200).json({
+      success: true,
+      message: 'Password reset successful. Please log in with your new password.',
+      data: null,
+    });
+  } catch {
+    return res.status(503).json({
+      success: false,
+      message: 'Password reset is temporarily unavailable',
       errors: [],
     });
   }

@@ -4,7 +4,9 @@ import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import app from '../src/app.js';
+import EmailVerificationToken from '../src/models/EmailVerificationToken.js';
 import User from '../src/models/User.js';
+import { hashEmailVerificationToken } from '../src/services/emailVerificationService.js';
 
 // This URI is deliberately isolated from the application's normal database.
 const TEST_DATABASE_URI = 'mongodb://127.0.0.1:27017/giveaway_registration_test';
@@ -45,12 +47,14 @@ describe('POST /api/v1/auth/register', () => {
   before(async () => {
     await mongoose.connect(TEST_DATABASE_URI, { serverSelectionTimeoutMS: 3000 });
     connected = true;
-    await User.init();
+    await Promise.all([User.init(), EmailVerificationToken.init()]);
   });
 
   after(async () => {
     if (!connected) return;
     if (registeredEmails.size) {
+      const users = await User.find({ email: { $in: [...registeredEmails] } }).select('_id').lean();
+      await EmailVerificationToken.deleteMany({ user: { $in: users.map((user) => user._id) } });
       await User.deleteMany({ email: { $in: [...registeredEmails] } });
     }
     await mongoose.disconnect();
@@ -66,6 +70,8 @@ describe('POST /api/v1/auth/register', () => {
     assert.equal(response.body.data.user.email, body.email.toLowerCase());
     assert.equal(Object.hasOwn(response.body.data.user, 'passwordHash'), false);
     assert.equal(Object.hasOwn(response.body.data.user, 'dateOfBirth'), false);
+    assert.equal(response.body.data.emailVerificationRequired, true);
+    assert.equal(typeof response.body.data.developmentVerificationUrl, 'string');
 
     const stored = await User.findOne({ email: body.email.toLowerCase() }).select('+passwordHash');
     assert.ok(stored);
@@ -77,6 +83,12 @@ describe('POST /api/v1/auth/register', () => {
     assert.equal(stored.recipientEligibilityStatus, 'NOT_ELIGIBLE');
     assert.equal(stored.identityVerificationStatus, 'NOT_SUBMITTED');
     assert.equal(stored.accountStatus, 'ACTIVE');
+    assert.equal(stored.emailVerified, false);
+    const verification = await EmailVerificationToken.findOne({ user: stored._id }).select('+tokenHash');
+    assert.ok(verification);
+    assert.equal(verification.usedAt, null);
+    const developmentToken = new URL(response.body.data.developmentVerificationUrl).searchParams.get('token');
+    assert.equal(verification.tokenHash, hashEmailVerificationToken(developmentToken));
   });
 
   it('registers a business sponsor while keeping its role as USER', async () => {

@@ -17,7 +17,7 @@ const authSessionSchema = new mongoose.Schema({
   rotatedAt: { type: Date, default: null },
   revokedReason: {
     type: String,
-    enum: ['LOGOUT', 'LOGOUT_ALL', 'ACCOUNT_DISABLED', 'EXPIRED', null],
+    enum: ['LOGOUT', 'LOGOUT_ALL', 'PASSWORD_RESET', 'ACCOUNT_DISABLED', 'EXPIRED', null],
     default: null,
   },
   deviceInfo: { type: String, trim: true, maxlength: 256, default: undefined },

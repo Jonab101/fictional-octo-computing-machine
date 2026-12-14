@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { randomBytes } from 'node:crypto';
+import { durationToMilliseconds } from '../utils/duration.js';
 
 const isProduction = process.env.NODE_ENV === 'production';
 const configuredAccessSecret = process.env.JWT_ACCESS_SECRET?.trim();
@@ -14,18 +15,7 @@ if (configuredAccessSecret && Buffer.byteLength(configuredAccessSecret, 'utf8') 
 
 // Development gets an ephemeral, randomly generated key if none is supplied.
 // It changes on restart and is never permitted as a production fallback.
-const accessSecret = configuredAccessSecret ?? randomBytes(32).toString('base64url');
-
-function durationToMilliseconds(value, name) {
-  const match = /^(\d+)(s|m|h|d)$/.exec(value);
-  if (!match || Number(match[1]) < 1) {
-    throw new Error(`${name} must be a positive duration such as 15m or 7d`);
-  }
-  const factors = { s: 1_000, m: 60_000, h: 3_600_000, d: 86_400_000 };
-  const milliseconds = Number(match[1]) * factors[match[2]];
-  if (!Number.isSafeInteger(milliseconds)) throw new Error(`${name} is too large`);
-  return milliseconds;
-}
+const accessSecret = configuredAccessSecret || randomBytes(32).toString('base64url');
 
 const accessExpiresIn = process.env.JWT_ACCESS_EXPIRES_IN?.trim() || '15m';
 const refreshTokenExpiresIn = process.env.REFRESH_TOKEN_EXPIRES_IN?.trim() || '7d';

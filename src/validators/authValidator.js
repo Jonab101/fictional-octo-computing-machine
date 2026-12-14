@@ -51,3 +51,40 @@ export const loginSchema = z.object({
 export function validateLoginPayload(payload) {
   return loginSchema.safeParse(payload);
 }
+
+export const verifyEmailSchema = z.object({
+  token: z.string().regex(/^[A-Za-z0-9_-]{43}$/, 'Verification token is invalid'),
+}).strict();
+
+export function validateVerifyEmailPayload(payload) {
+  return verifyEmailSchema.safeParse(payload);
+}
+
+export const resendVerificationSchema = z.object({
+  email: z.string().trim().email('Email must be a valid email address').transform((value) => value.toLowerCase()),
+}).strict();
+
+export function validateResendVerificationPayload(payload) {
+  return resendVerificationSchema.safeParse(payload);
+}
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email('Email must be a valid email address').transform((value) => value.toLowerCase()),
+}).strict();
+
+export function validateForgotPasswordPayload(payload) {
+  return forgotPasswordSchema.safeParse(payload);
+}
+
+export const resetPasswordSchema = z.object({
+  token: z.string().regex(/^[A-Za-z0-9_-]{43}$/, 'Reset token is invalid'),
+  password: passwordSchema,
+  confirmPassword: z.string(),
+}).strict().refine((value) => value.password === value.confirmPassword, {
+  path: ['confirmPassword'],
+  message: 'Password and confirmPassword must match',
+});
+
+export function validateResetPasswordPayload(payload) {
+  return resetPasswordSchema.safeParse(payload);
+}
