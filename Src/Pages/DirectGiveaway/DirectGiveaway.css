@@ -1,0 +1,847 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.dg-page {
+  min-height: 100vh;
+  background: #f7f7fb;
+  color: #252239;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.dg-page * {
+  box-sizing: border-box;
+}
+
+.dg-page a {
+  text-decoration: none;
+}
+
+.dg-header {
+  height: 76px;
+  background: #fff;
+  border-bottom: 1px solid #eeedf3;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dg-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #252239;
+}
+
+.dg-brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #7046c5;
+  color: white;
+  font-family: Manrope, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.dg-brand strong,
+.dg-brand small {
+  display: block;
+}
+
+.dg-brand strong {
+  font-family: Manrope, sans-serif;
+  font-size: 15px;
+  letter-spacing: .5px;
+}
+
+.dg-brand small {
+  color: #9290a2;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.dg-back-link {
+  color: #7046c5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dg-main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 28px 25px 20px;
+}
+
+.dg-breadcrumb {
+  display: flex;
+  gap: 9px;
+  color: #9a97a8;
+  font-size: 11px;
+  margin-bottom: 24px;
+}
+
+.dg-breadcrumb a {
+  color: #7046c5;
+}
+
+.dg-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.dg-eyebrow {
+  color: #7046c5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.dg-intro h1 {
+  font-family: Manrope, sans-serif;
+  font-size: 31px;
+  margin: 8px 0;
+  font-weight: 800;
+}
+
+.dg-intro p {
+  max-width: 650px;
+  color: #777589;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.dg-intro-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: #eee8fa;
+  color: #7046c5;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+}
+
+/* STEPS */
+
+.dg-step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  border: 1px solid #eeedf3;
+  border-radius: 12px;
+  padding: 19px 22px;
+  margin-bottom: 23px;
+}
+
+.dg-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dg-step > span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f0eff4;
+  color: #898699;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.dg-step.active > span,
+.dg-step.complete > span {
+  background: #7046c5;
+  color: white;
+}
+
+.dg-step strong,
+.dg-step small {
+  display: block;
+}
+
+.dg-step strong {
+  font-size: 11px;
+}
+
+.dg-step small {
+  font-size: 9px;
+  color: #9996a7;
+  margin-top: 4px;
+}
+
+.dg-step-line {
+  height: 1px;
+  flex: 1;
+  min-width: 15px;
+  background: #e9e7ef;
+}
+
+/* FORM LAYOUT */
+
+.dg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  align-items: start;
+  gap: 20px;
+}
+
+.dg-form-card,
+.dg-summary-card,
+.dg-review-card {
+  background: #fff;
+  border: 1px solid #eeedf3;
+  border-radius: 13px;
+  padding: 25px;
+}
+
+.dg-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.dg-section-number {
+  color: #7046c5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.dg-card-heading h2,
+.dg-review-heading h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 19px;
+  margin: 7px 0;
+}
+
+.dg-card-heading p,
+.dg-review-heading p {
+  font-size: 11px;
+  color: #8b889a;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.dg-recipient-count {
+  white-space: nowrap;
+  padding: 8px 11px;
+  border-radius: 20px;
+  background: #f2edfb;
+  color: #7046c5;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* RECIPIENT ROWS */
+
+.dg-recipient-row {
+  padding: 17px;
+  background: #fbfaff;
+  border: 1px solid #eeeaf7;
+  border-radius: 10px;
+  margin-bottom: 13px;
+}
+
+.dg-recipient-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.dg-recipient-index {
+  color: #514a66;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .6px;
+}
+
+.dg-remove-button {
+  border: 0;
+  background: transparent;
+  color: #c34e65;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dg-fields {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 14px;
+}
+
+.dg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dg-field > span {
+  color: #656174;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.dg-field input,
+.dg-field select,
+.dg-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e7e5ed;
+  border-radius: 7px;
+  background: white;
+  color: #302d40;
+  padding: 12px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border .2s, box-shadow .2s;
+}
+
+.dg-field input:focus,
+.dg-field select:focus,
+.dg-field textarea:focus {
+  border-color: #9271d1;
+  box-shadow: 0 0 0 3px #7046c516;
+}
+
+.dg-field input::placeholder,
+.dg-field textarea::placeholder {
+  color: #b0adbb;
+}
+
+.dg-field small {
+  font-size: 9px;
+  color: #9996a7;
+  line-height: 1.5;
+}
+
+.dg-amount-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e7e5ed;
+  border-radius: 7px;
+  overflow: hidden;
+  background: white;
+}
+
+.dg-amount-input:focus-within {
+  border-color: #9271d1;
+  box-shadow: 0 0 0 3px #7046c516;
+}
+
+.dg-amount-input > span {
+  padding: 0 11px;
+  color: #7046c5;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.dg-amount-input input {
+  border: 0;
+  box-shadow: none !important;
+  padding-left: 0;
+}
+
+.dg-add-recipient {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border: 1px dashed #b7a3df;
+  border-radius: 8px;
+  background: #faf8fe;
+  color: #7046c5;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+}
+
+.dg-add-recipient:hover {
+  background: #f2edfb;
+}
+
+.dg-add-recipient span {
+  font-size: 17px;
+}
+
+.dg-divider {
+  height: 1px;
+  background: #efedf3;
+  margin: 23px 0;
+}
+
+.dg-extra-fields {
+  display: grid;
+  gap: 18px;
+}
+
+.dg-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.dg-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 23px;
+  color: #6f6b7f;
+  font-size: 10px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.dg-confirm input {
+  width: 15px;
+  height: 15px;
+  accent-color: #7046c5;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* SUMMARY */
+
+.dg-summary-card {
+  position: sticky;
+  top: 20px;
+}
+
+.dg-summary-label {
+  color: #7046c5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.dg-summary-card h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 17px;
+  margin: 9px 0 22px;
+}
+
+.dg-summary-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f0eef4;
+  color: #858195;
+  font-size: 11px;
+}
+
+.dg-summary-line strong {
+  color: #383448;
+  font-size: 12px;
+}
+
+.dg-summary-total {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dg-summary-total span {
+  color: #777488;
+  font-size: 11px;
+}
+
+.dg-summary-total strong {
+  color: #7046c5;
+  font-family: Manrope, sans-serif;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.dg-summary-note {
+  display: flex;
+  gap: 9px;
+  padding: 13px;
+  background: #f3effb;
+  border-radius: 8px;
+}
+
+.dg-summary-note > span {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #7046c5;
+  color: white;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.dg-summary-note p,
+.dg-summary-security p {
+  color: #777187;
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.dg-summary-security {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dg-summary-security > span {
+  color: #26835e;
+  font-size: 20px;
+}
+
+.dg-summary-security strong {
+  font-size: 11px;
+}
+
+.dg-summary-security p {
+  margin-top: 5px;
+}
+
+/* ACTIONS */
+
+.dg-error {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #f1c9cf;
+  background: #fff2f3;
+  color: #a12e43;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.dg-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.dg-cancel-button,
+.dg-primary-button {
+  min-height: 43px;
+  padding: 12px 17px;
+  border-radius: 7px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dg-cancel-button {
+  background: white;
+  border: 1px solid #e8e5ef;
+  color: #716d80;
+}
+
+.dg-primary-button {
+  background: #7046c5;
+  border: 1px solid #7046c5;
+  color: white;
+}
+
+.dg-primary-button:hover {
+  background: #5836a0;
+}
+
+/* REVIEW */
+
+.dg-review-card {
+  max-width: 850px;
+  margin: auto;
+}
+
+.dg-review-heading {
+  margin-bottom: 22px;
+}
+
+.dg-review-total {
+  padding: 22px;
+  border-radius: 10px;
+  background: #f3effb;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dg-review-total span {
+  font-size: 11px;
+  color: #777187;
+}
+
+.dg-review-total strong {
+  color: #7046c5;
+  font-family: Manrope, sans-serif;
+  font-size: 29px;
+}
+
+.dg-review-total small {
+  font-size: 10px;
+  color: #858195;
+}
+
+.dg-review-table-wrap {
+  overflow-x: auto;
+  margin-top: 22px;
+}
+
+.dg-review-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 460px;
+  font-size: 11px;
+  text-align: left;
+}
+
+.dg-review-table th {
+  background: #f8f7fb;
+  color: #777488;
+  font-size: 9px;
+  letter-spacing: .6px;
+  padding: 14px;
+}
+
+.dg-review-table td {
+  border-bottom: 1px solid #efedf3;
+  padding: 15px 14px;
+  color: #4e4a60;
+}
+
+.dg-review-table td:last-child {
+  font-weight: 800;
+}
+
+.dg-message-review {
+  padding: 15px;
+  margin-top: 18px;
+  background: #fbfaff;
+  border: 1px solid #eeebf5;
+  border-radius: 8px;
+}
+
+.dg-message-review strong {
+  font-size: 11px;
+}
+
+.dg-message-review p {
+  color: #777488;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-bottom: 0;
+  white-space: pre-wrap;
+}
+
+.dg-review-notice {
+  padding: 15px;
+  margin-top: 18px;
+  background: #fff9ed;
+  border: 1px solid #f4e7c9;
+  border-radius: 8px;
+}
+
+.dg-review-notice strong {
+  font-size: 11px;
+  color: #8b6522;
+}
+
+.dg-review-notice p {
+  font-size: 10px;
+  color: #89764f;
+  line-height: 1.7;
+  margin: 6px 0 0;
+}
+
+/* FOOTER */
+
+.dg-footer {
+  margin-top: 35px;
+  padding: 18px 0;
+  border-top: 1px solid #eae8f0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #9996a7;
+  font-size: 10px;
+}
+
+.dg-footer div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+.dg-footer a {
+  color: #777488;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .dg-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dg-summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .dg-header {
+    height: 67px;
+    padding: 0 15px;
+  }
+
+  .dg-brand-mark {
+    width: 37px;
+    height: 37px;
+  }
+
+  .dg-brand strong {
+    font-size: 13px;
+  }
+
+  .dg-brand small {
+    font-size: 9px;
+  }
+
+  .dg-back-link {
+    font-size: 10px;
+  }
+
+  .dg-main {
+    padding: 20px 13px;
+  }
+
+  .dg-intro h1 {
+    font-size: 25px;
+  }
+
+  .dg-intro p {
+    font-size: 11px;
+  }
+
+  .dg-intro-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 25px;
+    border-radius: 13px;
+  }
+
+  .dg-step-indicator {
+    padding: 14px 10px;
+    gap: 7px;
+  }
+
+  .dg-step {
+    gap: 6px;
+  }
+
+  .dg-step > span {
+    width: 25px;
+    height: 25px;
+    font-size: 10px;
+  }
+
+  .dg-step strong {
+    font-size: 9px;
+  }
+
+  .dg-step small {
+    display: none;
+  }
+
+  .dg-step-line {
+    min-width: 8px;
+  }
+
+  .dg-form-card,
+  .dg-summary-card,
+  .dg-review-card {
+    padding: 17px 13px;
+  }
+
+  .dg-card-heading h2,
+  .dg-review-heading h2 {
+    font-size: 16px;
+  }
+
+  .dg-card-heading p {
+    font-size: 10px;
+  }
+
+  .dg-recipient-count {
+    font-size: 9px;
+    padding: 7px;
+  }
+
+  .dg-fields {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .dg-recipient-row {
+    padding: 13px;
+  }
+
+  .dg-form-actions {
+    align-items: stretch;
+  }
+
+  .dg-cancel-button,
+  .dg-primary-button {
+    padding: 11px 12px;
+    font-size: 10px;
+  }
+
+  .dg-footer {
+    flex-direction: column;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 360px) {
+  .dg-back-link {
+    font-size: 9px;
+  }
+
+  .dg-step-indicator {
+    gap: 5px;
+  }
+
+  .dg-step strong {
+    font-size: 8px;
+  }
+}
