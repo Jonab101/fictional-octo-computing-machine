@@ -1,0 +1,391 @@
+
+.my-gid-page {
+  min-height: 100vh;
+  padding: 42px 20px;
+  background: #f5f7fb;
+  color: #1b2540;
+  font-family: Arial, sans-serif;
+}
+
+.my-gid-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.my-gid-header {
+  margin-bottom: 28px;
+}
+
+.my-gid-eyebrow {
+  color: #7152c3;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.my-gid-header h1 {
+  margin: 9px 0;
+  font-size: clamp(28px, 4vw, 37px);
+  letter-spacing: -1px;
+}
+
+.my-gid-header p {
+  max-width: 620px;
+  color: #778196;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.my-gid-card {
+  position: relative;
+  overflow: hidden;
+  padding: 27px;
+  border-radius: 19px;
+  color: white;
+  background: linear-gradient(125deg, #211443, #49318a 62%, #7654c4);
+  box-shadow: 0 18px 40px #30205a25;
+}
+
+.my-gid-card::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -100px;
+  top: -130px;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px #ffffff08, 0 0 0 55px #ffffff06;
+  pointer-events: none;
+}
+
+.my-gid-card-top,
+.my-gid-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.my-gid-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  font-size: 15px;
+}
+
+.my-gid-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ffffff20;
+  font-size: 20px;
+}
+
+.my-gid-account-label {
+  color: #ffffffa8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.my-gid-card-content {
+  position: relative;
+  z-index: 1;
+  padding: 42px 0 36px;
+}
+
+.my-gid-small-label {
+  color: #ffffffa9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.my-gid-number {
+  margin: 13px 0;
+  font-size: clamp(27px, 6vw, 42px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  overflow-wrap: anywhere;
+}
+
+.my-gid-card-content p {
+  max-width: 440px;
+  color: #ffffffbd;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.my-gid-card-bottom {
+  position: relative;
+  z-index: 1;
+  padding-top: 17px;
+  border-top: 1px solid #ffffff30;
+}
+
+.my-gid-card-bottom > div:first-child span,
+.my-gid-card-bottom > div:first-child strong {
+  display: block;
+}
+
+.my-gid-card-bottom > div:first-child span {
+  color: #ffffffa8;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  margin-bottom: 7px;
+}
+
+.my-gid-card-bottom > div:first-child strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.my-gid-verified-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffffd0;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.my-gid-check {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #ffffff25;
+  font-size: 12px;
+}
+
+.my-gid-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin: 17px 0;
+}
+
+.my-gid-actions button {
+  min-height: 48px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.my-gid-copy {
+  border: 0;
+  background: #684bb9;
+  color: white;
+}
+
+.my-gid-share {
+  border: 1px solid #ddd6ef;
+  background: white;
+  color: #6346b0;
+}
+
+.my-gid-actions button span {
+  margin-right: 7px;
+  font-size: 17px;
+}
+
+.my-gid-message {
+  padding: 12px 15px;
+  margin-bottom: 17px;
+  border: 1px solid #d9eade;
+  border-radius: 9px;
+  background: #effaf2;
+  color: #276744;
+  font-size: 13px;
+}
+
+.my-gid-profile,
+.my-gid-how {
+  padding: 23px;
+  margin-top: 19px;
+  border: 1px solid #e8ecf3;
+  border-radius: 14px;
+  background: white;
+}
+
+.my-gid-profile h2,
+.my-gid-how h2 {
+  margin: 0 0 17px;
+  font-size: 18px;
+}
+
+.my-gid-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-top: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.my-gid-info-row span {
+  color: #7a8497;
+}
+
+.my-gid-info-row strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.my-gid-step {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid #edf0f5;
+}
+
+.my-gid-step > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  background: #f0edff;
+  color: #694bb9;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.my-gid-step strong {
+  font-size: 13px;
+}
+
+.my-gid-step p {
+  margin: 5px 0 0;
+  color: #7b8497;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.my-gid-security {
+  padding: 18px;
+  margin-top: 19px;
+  border: 1px solid #f0e5c8;
+  border-radius: 12px;
+  background: #fffaf0;
+}
+
+.my-gid-security strong {
+  color: #795b20;
+  font-size: 13px;
+}
+
+.my-gid-security p {
+  color: #806d48;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 7px 0 0;
+}
+
+.my-gid-state {
+  padding: 55px 20px;
+  text-align: center;
+  border: 1px solid #e8ecf3;
+  border-radius: 14px;
+  background: white;
+  color: #778196;
+}
+
+.my-gid-state h2 {
+  color: #253047;
+}
+
+.my-gid-state p {
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.my-gid-state button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #684bb9;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.my-gid-state-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #b23e45;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.my-gid-spinner {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 12px;
+  border: 3px solid #e9e3fa;
+  border-top-color: #7355c7;
+  border-radius: 50%;
+  animation: my-gid-spin 0.8s linear infinite;
+}
+
+@keyframes my-gid-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.my-gid-footer {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.my-gid-footer a {
+  color: #684bb9;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .my-gid-page {
+    padding: 25px 13px;
+  }
+
+  .my-gid-card {
+    padding: 21px;
+  }
+
+  .my-gid-number {
+    letter-spacing: 1.5px;
+  }
+
+  .my-gid-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .my-gid-profile,
+  .my-gid-how {
+    padding: 18px;
+  }
+
+  .my-gid-info-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .my-gid-info-row strong {
+    text-align: left;
+  }
+}
