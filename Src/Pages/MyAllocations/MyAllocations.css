@@ -1,0 +1,528 @@
+
+.alloc-page {
+  min-height: 100vh;
+  padding: 42px 20px;
+  background: #f5f7fb;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.alloc-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.alloc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.alloc-eyebrow {
+  color: #7355c7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.alloc-header h1 {
+  margin: 9px 0;
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -1px;
+}
+
+.alloc-header p,
+.alloc-list-heading p {
+  color: #778196;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.alloc-refresh,
+.alloc-error button {
+  border: 1px solid #ded9f0;
+  background: white;
+  color: #6345b5;
+  padding: 11px 17px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.alloc-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.alloc-notice {
+  display: flex;
+  gap: 13px;
+  padding: 18px;
+  margin-bottom: 23px;
+  background: #f0edff;
+  border: 1px solid #e1dafa;
+  border-radius: 13px;
+}
+
+.alloc-notice-icon {
+  color: #6c4bc0;
+  font-size: 22px;
+}
+
+.alloc-notice strong {
+  color: #49358c;
+  font-size: 14px;
+}
+
+.alloc-notice p {
+  color: #655c82;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 6px 0 0;
+}
+
+.alloc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.alloc-stat {
+  background: white;
+  border: 1px solid #e9edf4;
+  border-radius: 13px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.alloc-stat span,
+.alloc-stat small {
+  display: block;
+  color: #7b8497;
+  font-size: 12px;
+}
+
+.alloc-stat strong {
+  display: block;
+  margin: 12px 0 7px;
+  color: #202b43;
+  font-size: 27px;
+  overflow-wrap: anywhere;
+}
+
+.alloc-list-section {
+  background: white;
+  border: 1px solid #e9edf4;
+  border-radius: 15px;
+  padding: 24px;
+}
+
+.alloc-list-heading {
+  margin-bottom: 20px;
+}
+
+.alloc-list-heading h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+}
+
+.alloc-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.alloc-controls input,
+.alloc-controls select {
+  min-height: 45px;
+  border: 1px solid #e0e5ee;
+  background: #fff;
+  color: #253047;
+  border-radius: 9px;
+  padding: 0 13px;
+  font-size: 13px;
+  outline: none;
+}
+
+.alloc-controls input {
+  flex: 1;
+  min-width: 0;
+}
+
+.alloc-controls input:focus,
+.alloc-controls select:focus {
+  border-color: #8b70d4;
+  box-shadow: 0 0 0 3px #8b70d41a;
+}
+
+.alloc-records {
+  display: flex;
+  flex-direction: column;
+}
+
+.alloc-record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px 0;
+  border-top: 1px solid #edf0f5;
+}
+
+.alloc-record-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.alloc-record-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #f1edff;
+  font-size: 20px;
+}
+
+.alloc-record-info {
+  min-width: 0;
+}
+
+.alloc-record-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.alloc-record-title-row h3 {
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.alloc-source,
+.alloc-reference,
+.alloc-date {
+  margin: 6px 0 0;
+  color: #7d8799;
+  font-size: 12px;
+}
+
+.alloc-status {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.status-selected {
+  color: #5943a0;
+  background: #eee9ff;
+}
+
+.status-awaiting_funding {
+  color: #98620b;
+  background: #fff3d8;
+}
+
+.status-pending_verification {
+  color: #246a9a;
+  background: #e6f4ff;
+}
+
+.status-processing {
+  color: #8053a9;
+  background: #f3eaff;
+}
+
+.status-completed {
+  color: #18734d;
+  background: #e1f7ed;
+}
+
+.status-cancelled,
+.status-unsuccessful {
+  color: #a23b42;
+  background: #ffeaeb;
+}
+
+.alloc-record-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.alloc-record-side strong {
+  font-size: 15px;
+  color: #202b43;
+}
+
+.alloc-details-button {
+  border: 0;
+  background: transparent;
+  color: #684bb9;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.alloc-state,
+.alloc-empty {
+  padding: 55px 20px;
+  text-align: center;
+  color: #7b8497;
+}
+
+.alloc-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 15px;
+  background: #f0edff;
+  border-radius: 50%;
+  color: #6e50bd;
+  font-size: 30px;
+}
+
+.alloc-empty h3 {
+  color: #253047;
+  margin: 0 0 8px;
+}
+
+.alloc-empty p,
+.alloc-error p {
+  max-width: 490px;
+  margin: 0 auto;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.alloc-error strong {
+  display: block;
+  color: #a23b42;
+  margin-bottom: 8px;
+}
+
+.alloc-error button {
+  margin-top: 16px;
+}
+
+.alloc-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #e9e3fa;
+  border-top-color: #7355c7;
+  border-radius: 50%;
+  animation: alloc-spin 0.8s linear infinite;
+  margin: 0 auto 12px;
+}
+
+@keyframes alloc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.alloc-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+  color: #778196;
+  font-size: 13px;
+}
+
+.alloc-footer p {
+  margin: 0;
+}
+
+.alloc-footer a {
+  color: #684bb9;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.alloc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #101827a8;
+  overflow-y: auto;
+}
+
+.alloc-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 20px 70px #0002;
+}
+
+.alloc-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.alloc-modal-heading h2 {
+  margin: 7px 0 0;
+  font-size: 23px;
+}
+
+.alloc-modal-close {
+  border: 0;
+  background: #f1f2f6;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.alloc-modal-amount {
+  padding: 19px;
+  margin: 22px 0;
+  background: #f4f0ff;
+  border-radius: 12px;
+}
+
+.alloc-modal-amount span,
+.alloc-description span {
+  display: block;
+  color: #777f91;
+  font-size: 12px;
+}
+
+.alloc-modal-amount strong {
+  display: block;
+  margin-top: 8px;
+  color: #50369a;
+  font-size: 27px;
+  overflow-wrap: anywhere;
+}
+
+.alloc-detail-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.alloc-detail-list span {
+  color: #7b8497;
+}
+
+.alloc-detail-list strong {
+  max-width: 60%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.alloc-description {
+  margin-top: 18px;
+}
+
+.alloc-description p {
+  color: #4e596d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.alloc-modal-done {
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #684bb9;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .alloc-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .alloc-page {
+    padding: 25px 13px;
+  }
+
+  .alloc-header {
+    flex-direction: column;
+  }
+
+  .alloc-refresh {
+    width: 100%;
+  }
+
+  .alloc-list-section {
+    padding: 17px 13px;
+  }
+
+  .alloc-controls {
+    flex-direction: column;
+  }
+
+  .alloc-controls input,
+  .alloc-controls select {
+    width: 100%;
+  }
+
+  .alloc-record {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .alloc-record-side {
+    width: 100%;
+    align-items: flex-start;
+    padding-left: 57px;
+  }
+
+  .alloc-footer {
+    flex-direction: column;
+  }
+
+  .alloc-stat {
+    padding: 15px;
+  }
+
+  .alloc-stat strong {
+    font-size: 22px;
+  }
+
+  .alloc-detail-list > div {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .alloc-detail-list strong {
+    max-width: 100%;
+    text-align: left;
+  }
+}
