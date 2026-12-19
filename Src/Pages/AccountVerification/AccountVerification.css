@@ -1,0 +1,419 @@
+
+.kyc-page {
+  min-height: 100vh;
+  padding: 42px 20px;
+  background: #f5f7fb;
+  color: #202b43;
+  font-family: Arial, sans-serif;
+}
+
+.kyc-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.kyc-header {
+  margin-bottom: 25px;
+}
+
+.kyc-eyebrow {
+  color: #7152c3;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.kyc-header h1 {
+  margin: 9px 0;
+  font-size: clamp(28px, 4vw, 37px);
+}
+
+.kyc-header p,
+.kyc-form-heading p {
+  max-width: 650px;
+  color: #778196;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.kyc-status-card,
+.kyc-form,
+.kyc-waiting,
+.kyc-complete,
+.kyc-review-note,
+.kyc-state {
+  background: #fff;
+  border: 1px solid #e8ecf3;
+  border-radius: 14px;
+}
+
+.kyc-status-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.kyc-status-icon,
+.kyc-complete-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: #f0edff;
+  color: #684bb9;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.kyc-status-copy > span {
+  display: block;
+  color: #7c8495;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 7px;
+}
+
+.kyc-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+.kyc-status-not_submitted {
+  background: #edf0f5;
+  color: #586174;
+}
+
+.kyc-status-pending,
+.kyc-status-reviewing {
+  background: #fff3d8;
+  color: #94600a;
+}
+
+.kyc-status-verified {
+  background: #e1f7ed;
+  color: #18734d;
+}
+
+.kyc-status-rejected {
+  background: #ffeaeb;
+  color: #a23b42;
+}
+
+.kyc-status-copy p {
+  color: #778196;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0 0;
+}
+
+.kyc-form {
+  padding: 25px;
+}
+
+.kyc-form-heading h2,
+.kyc-complete h2,
+.kyc-waiting h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+}
+
+.kyc-form-heading p {
+  margin-top: 0;
+}
+
+.kyc-form > label:not(.kyc-consent):not(.kyc-file-field) {
+  display: block;
+  margin-top: 19px;
+  color: #354057;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.kyc-form input[type="text"],
+.kyc-form select {
+  display: block;
+  width: 100%;
+  height: 47px;
+  margin-top: 8px;
+  padding: 0 13px;
+  border: 1px solid #dfe4ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #263149;
+  font-size: 13px;
+  outline: none;
+}
+
+.kyc-form input:focus,
+.kyc-form select:focus {
+  border-color: #8b70d4;
+  box-shadow: 0 0 0 3px #8b70d41a;
+}
+
+.kyc-upload-heading {
+  margin-top: 28px;
+  padding-top: 21px;
+  border-top: 1px solid #edf0f5;
+}
+
+.kyc-upload-heading h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.kyc-upload-heading p {
+  color: #778196;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.kyc-file-field {
+  display: block;
+  margin-top: 17px;
+  padding: 16px;
+  border: 1px dashed #cfc6e9;
+  border-radius: 11px;
+  background: #fbfaff;
+  cursor: pointer;
+}
+
+.kyc-file-field > span {
+  display: block;
+  color: #354057;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.kyc-file-field b {
+  color: #c43c49;
+}
+
+.kyc-file-field input {
+  display: block;
+  max-width: 100%;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.kyc-file-field small {
+  display: block;
+  margin-top: 9px;
+  color: #778196;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.kyc-privacy-note {
+  margin-top: 22px;
+  padding: 17px;
+  border: 1px solid #e3def2;
+  border-radius: 10px;
+  background: #f7f5ff;
+}
+
+.kyc-privacy-note strong {
+  color: #503b8c;
+  font-size: 13px;
+}
+
+.kyc-privacy-note p {
+  margin: 7px 0 0;
+  color: #6e6782;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.kyc-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 21px;
+  color: #606b7e;
+  font-size: 12px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.kyc-consent input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: #684bb9;
+}
+
+.kyc-submit {
+  width: 100%;
+  min-height: 49px;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 9px;
+  background: #684bb9;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.kyc-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.kyc-form-footnote {
+  margin: 12px 0 0;
+  color: #8790a1;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.kyc-alert {
+  padding: 13px 15px;
+  margin: 15px 0;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.kyc-alert-error {
+  border: 1px solid #f0c9cc;
+  background: #fff0f1;
+  color: #9c343c;
+}
+
+.kyc-alert-success {
+  border: 1px solid #cce9d8;
+  background: #effaf2;
+  color: #276744;
+}
+
+.kyc-review-note {
+  padding: 18px;
+  margin-bottom: 17px;
+  border-color: #f0dfbd;
+  background: #fffaf0;
+}
+
+.kyc-review-note strong {
+  color: #795b20;
+  font-size: 13px;
+}
+
+.kyc-review-note p {
+  color: #806d48;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+.kyc-waiting,
+.kyc-complete {
+  padding: 26px;
+}
+
+.kyc-waiting p,
+.kyc-complete p {
+  color: #778196;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.kyc-complete-icon {
+  margin-bottom: 16px;
+  background: #e1f7ed;
+  color: #18734d;
+}
+
+.kyc-complete-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 17px;
+  margin-top: 17px;
+  border-top: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.kyc-complete-details span {
+  color: #778196;
+}
+
+.kyc-complete-details strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.kyc-state {
+  padding: 50px 20px;
+  text-align: center;
+  color: #778196;
+}
+
+.kyc-state a {
+  color: #684bb9;
+  font-weight: 700;
+}
+
+.kyc-error h2 {
+  color: #a23b42;
+}
+
+.kyc-spinner {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 12px;
+  border: 3px solid #e9e3fa;
+  border-top-color: #7355c7;
+  border-radius: 50%;
+  animation: kyc-spin 0.8s linear infinite;
+}
+
+@keyframes kyc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.kyc-footer {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 23px;
+}
+
+.kyc-footer a {
+  color: #684bb9;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .kyc-page {
+    padding: 25px 13px;
+  }
+
+  .kyc-form {
+    padding: 18px 14px;
+  }
+
+  .kyc-status-card {
+    padding: 15px;
+  }
+
+  .kyc-complete-details {
+    grid-template-columns: 1fr;
+  }
+
+  .kyc-complete-details strong {
+    text-align: left;
+  }
+}
