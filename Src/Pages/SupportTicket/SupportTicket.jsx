@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
-import { supabase } from "./supabase";
-import "./SupportTickets.css";
+import { supabase } from "../../lib/supabase.js";
+import "./SupportTicket.css";
 
 const categories = [
   "Account & Login",

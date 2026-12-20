@@ -28,6 +28,14 @@ a {
   color: inherit;
 }
 
+.page-loading {
+  min-height: 45vh;
+  display: grid;
+  place-items: center;
+  color: #6637a5;
+  font-weight: 700;
+}
+
 .password-input {
   display: flex;
   align-items: center;

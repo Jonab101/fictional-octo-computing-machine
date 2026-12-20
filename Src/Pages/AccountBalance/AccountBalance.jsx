@@ -1,12 +1,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
-import { createClient } from "@supabase/supabase-js";
+import { supabase } from "../../lib/supabase.js";
 import "./AccountBalance.css";
-
-const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY
-);
 
 const formatMoney = (amount, currency) => {
   try {

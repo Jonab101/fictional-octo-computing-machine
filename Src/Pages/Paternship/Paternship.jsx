@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import "./Partnership.css";
+import "./Paternship.css";
 
 const initialForm = {
   organisation: "",
