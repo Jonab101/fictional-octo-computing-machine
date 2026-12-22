@@ -1,6 +1,6 @@
 
 import React, { useMemo, useState } from "react";
-import "./AdminDirectGiveaways.css";
+import "./DirectGiveawaysManagement.css";
 
 export default function AdminDirectGiveaways() {
   const [search, setSearch] = useState("");
