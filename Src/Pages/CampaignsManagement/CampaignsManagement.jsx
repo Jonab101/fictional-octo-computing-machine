@@ -1,6 +1,6 @@
 
 import React, { useMemo, useState } from "react";
-import "./CampaignsManagenent.css";
+import "./CampaignsManagement.css";
 
 export default function AdminCampaigns() {
   const [search, setSearch] = useState("");

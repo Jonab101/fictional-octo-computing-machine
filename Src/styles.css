@@ -36,6 +36,28 @@ a {
   font-weight: 700;
 }
 
+.admin-module-placeholder {
+  width: min(680px, calc(100% - 40px));
+  margin: 12vh auto;
+  padding: 40px;
+  border: 1px solid #e8e2ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(35, 7, 67, 0.08);
+}
+
+.admin-module-eyebrow {
+  color: #7543b4;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.admin-module-placeholder a {
+  color: #6637a5;
+  font-weight: 700;
+}
+
 .password-input {
   display: flex;
   align-items: center;

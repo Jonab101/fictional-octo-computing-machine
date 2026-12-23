@@ -1,6 +1,6 @@
 
 import React, { useMemo, useState } from "react";
-import "./AdminUsers.css";
+import "./UserManagement.css";
 
 export default function AdminUsers() {
   const [search, setSearch] = useState("");

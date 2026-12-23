@@ -1,6 +1,6 @@
 
 import React, { useMemo, useState } from "react";
-import "./RandomGiveawaysandDrawManagement.css";
+import "./RandomGiveawayandDrawManagement.css";
 
 export default function RandomGiveawaysandDrawManagement() {
   const [activeTab, setActiveTab] = useState("giveaways");
