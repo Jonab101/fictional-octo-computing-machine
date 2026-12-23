@@ -1,0 +1,311 @@
+
+.add-funds-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding: 35px 18px 55px;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.add-funds-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.add-funds-back {
+  display: inline-block;
+  color: #536078;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.add-funds-heading {
+  text-align: center;
+  margin-bottom: 27px;
+}
+
+.add-funds-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: #e9e8ff;
+  color: #5145c9;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 17px;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.add-funds-eyebrow {
+  color: #6559d5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+
+.add-funds-heading h1 {
+  font-size: 32px;
+  margin: 0 0 10px;
+  color: #172033;
+}
+
+.add-funds-heading > p:last-child {
+  color: #68748a;
+  line-height: 1.65;
+  font-size: 14px;
+  max-width: 480px;
+  margin: auto;
+}
+
+.add-funds-card {
+  background: #fff;
+  border: 1px solid #e9edf4;
+  border-radius: 17px;
+  padding: 27px;
+  box-shadow: 0 12px 35px rgba(23, 32, 51, 0.055);
+}
+
+.add-funds-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 22px;
+  margin-bottom: 23px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.add-funds-card-top div {
+  display: grid;
+  gap: 7px;
+}
+
+.add-funds-label {
+  color: #8490a3;
+  font-size: 12px;
+}
+
+.add-funds-card-top strong {
+  font-size: 14px;
+}
+
+.add-funds-secure {
+  color: #16845a;
+  background: #e9f8f1;
+  border-radius: 30px;
+  padding: 8px 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.add-funds-card form > label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #354157;
+  margin: 18px 0 9px;
+}
+
+.add-funds-card form > input,
+.add-funds-amount-input {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid #dfe5ee;
+  border-radius: 9px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.add-funds-card form > input {
+  padding: 0 14px;
+  color: #68748a;
+  font-size: 14px;
+}
+
+.add-funds-amount-input {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+}
+
+.add-funds-amount-input > span {
+  color: #6559d5;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.add-funds-amount-input input {
+  border: 0;
+  outline: none;
+  width: 100%;
+  height: 48px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #172033;
+  background: transparent;
+}
+
+.add-funds-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.add-funds-presets button {
+  background: #f5f6fb;
+  border: 1px solid #e5e8f0;
+  color: #46516a;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.add-funds-presets button.selected {
+  border-color: #6559d5;
+  background: #efedff;
+  color: #5145c9;
+}
+
+.add-funds-summary {
+  margin-top: 25px;
+  padding: 17px 0;
+  border-top: 1px solid #edf0f5;
+  border-bottom: 1px solid #edf0f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #68748a;
+  font-size: 14px;
+}
+
+.add-funds-summary strong {
+  color: #172033;
+  font-size: 20px;
+}
+
+.add-funds-submit {
+  width: 100%;
+  border: 0;
+  background: #5548ce;
+  color: #fff;
+  min-height: 53px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.add-funds-submit:hover {
+  background: #4438b5;
+}
+
+.add-funds-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.add-funds-message {
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 17px;
+}
+
+.add-funds-message.success {
+  background: #eaf8f0;
+  color: #176b45;
+}
+
+.add-funds-message.error {
+  background: #fff0ef;
+  color: #b33c34;
+}
+
+.add-funds-message.info {
+  background: #eef2ff;
+  color: #4654a0;
+}
+
+.add-funds-payment-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  color: #7a8497;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.add-funds-payment-note p {
+  margin: 0;
+}
+
+.add-funds-info {
+  margin-top: 23px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e9edf4;
+  border-radius: 13px;
+}
+
+.add-funds-info h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.add-funds-info ol {
+  padding-left: 20px;
+  margin: 0;
+  color: #68748a;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.add-funds-footer {
+  text-align: center;
+  color: #8490a3;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+.add-funds-footer a {
+  color: #5548ce;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .add-funds-page {
+    padding: 23px 13px 40px;
+  }
+
+  .add-funds-card {
+    padding: 19px;
+  }
+
+  .add-funds-heading h1 {
+    font-size: 27px;
+  }
+
+  .add-funds-secure {
+    font-size: 10px;
+  }
+
+  .add-funds-summary strong {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,242 @@
+
+.sponsorship-page {
+  --s-purple: #6541b8;
+  --s-dark: #191629;
+  --s-muted: #777486;
+  --s-light: #f4f0fb;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--s-dark);
+  background: #fff;
+}
+.sponsorship-page * { box-sizing: border-box; }
+.sponsorship-page a { text-decoration: none; }
+
+.sponsorship-header {
+  padding: 15px 7%; min-height: 78px;
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 20px;
+  border-bottom: 1px solid #eeeaf5;
+}
+.sponsorship-logo {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--s-dark); font-weight: 900; font-size: 19px;
+}
+.sponsorship-logo span {
+  width: 37px; height: 37px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--s-purple); color: white;
+}
+.sponsorship-header nav { display: flex; gap: 20px; }
+.sponsorship-header nav a, .sponsorship-footer a {
+  color: #625e70; font-size: 12px; font-weight: 650;
+}
+.sponsorship-header-button, .sponsorship-primary,
+.sponsorship-submit, .sponsorship-final > a {
+  display: inline-block; background: var(--s-purple);
+  color: white; padding: 14px 20px; border: 0;
+  border-radius: 8px; font-size: 13px;
+  font-weight: 750; cursor: pointer;
+}
+.sponsorship-header-button:hover, .sponsorship-primary:hover,
+.sponsorship-submit:hover, .sponsorship-final > a:hover {
+  background: #45278d;
+}
+.sponsorship-hero {
+  padding: 90px 9%; display: grid;
+  grid-template-columns: 1fr 1fr; gap: 55px;
+  align-items: center;
+  background: linear-gradient(120deg, #fff, #f7f3fd);
+}
+.sponsorship-eyebrow {
+  display: block; color: var(--s-purple);
+  font-size: 11px; font-weight: 850;
+  letter-spacing: 2px; margin-bottom: 18px;
+}
+.sponsorship-hero h1 {
+  font-size: clamp(40px, 5vw, 65px);
+  letter-spacing: -2px; line-height: 1.08; margin: 0;
+}
+.sponsorship-hero h1 span { display: block; color: var(--s-purple); }
+.sponsorship-hero-content > p {
+  max-width: 550px; color: var(--s-muted);
+  line-height: 1.9; font-size: 15px; margin: 25px 0;
+}
+.sponsorship-actions { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.sponsorship-secondary { color: var(--s-purple); font-size: 13px; font-weight: 750; }
+.sponsorship-hero-note { margin-top: 30px; color: var(--s-muted); font-size: 12px; }
+.sponsorship-hero-note span { color: #26966b; font-weight: 900; margin-right: 7px; }
+.sponsorship-hero-visual {
+  display: flex; justify-content: center; align-items: center;
+  min-height: 350px;
+}
+.sponsorship-visual-card {
+  width: min(100%, 400px); min-height: 340px;
+  border-radius: 25px; padding: 38px;
+  color: white; text-align: center;
+  background: linear-gradient(145deg, #7653c4, #41257d);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  box-shadow: 0 25px 60px #48308030;
+}
+.sponsorship-visual-icon {
+  width: 85px; height: 85px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #ffffff20; font-size: 45px; margin-bottom: 20px;
+}
+.sponsorship-visual-card > span {
+  color: #f5d994; font-size: 11px; font-weight: 800; letter-spacing: 2px;
+}
+.sponsorship-visual-card h2 { font-size: 29px; margin: 14px 0; }
+.sponsorship-visual-card p { color: #e9e1f8; line-height: 1.8; font-size: 13px; }
+.sponsorship-visual-line { height: 1px; width: 70%; background: #ffffff40; margin: 15px 0; }
+.sponsorship-visual-card small { color: #eee6ff; font-size: 10px; }
+.sponsorship-intro {
+  text-align: center; padding: 85px 8%;
+  max-width: 950px; margin: auto;
+}
+.sponsorship-intro h2, .sponsorship-section-heading h2,
+.sponsorship-benefits-heading h2, .sponsorship-commitment h2,
+.sponsorship-form-intro h2, .sponsorship-final h2 {
+  font-size: clamp(29px, 4vw, 43px);
+  line-height: 1.2; letter-spacing: -1px; margin: 0;
+}
+.sponsorship-intro p {
+  max-width: 750px; margin: 20px auto 0;
+  color: var(--s-muted); font-size: 14px; line-height: 1.9;
+}
+.sponsorship-opportunities { background: #faf9fc; padding: 85px 8%; }
+.sponsorship-section-heading { max-width: 700px; }
+.sponsorship-section-heading p {
+  color: var(--s-muted); font-size: 14px; line-height: 1.8;
+}
+.sponsorship-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; margin-top: 38px;
+}
+.sponsorship-card {
+  background: white; border: 1px solid #eae6f1;
+  border-radius: 13px; padding: 28px; min-height: 230px;
+}
+.sponsorship-card-number {
+  color: var(--s-purple); background: var(--s-light);
+  border-radius: 7px; padding: 8px 11px;
+  font-size: 11px; font-weight: 800;
+}
+.sponsorship-card h3 { font-size: 17px; margin: 22px 0 10px; }
+.sponsorship-card p {
+  color: var(--s-muted); font-size: 13px; line-height: 1.8;
+}
+.sponsorship-card a { color: var(--s-purple); font-size: 12px; font-weight: 800; }
+.sponsorship-benefits { padding: 85px 8%; }
+.sponsorship-benefits-heading { max-width: 650px; text-align: center; margin: auto auto 40px; }
+.sponsorship-benefits-heading p { color: var(--s-muted); line-height: 1.8; font-size: 14px; }
+.sponsorship-benefit-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+}
+.sponsorship-benefit-grid article {
+  border: 1px solid #eae6f1; border-radius: 12px; padding: 25px;
+}
+.sponsorship-benefit-grid article > span {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border-radius: 10px; background: var(--s-light);
+  color: var(--s-purple); font-size: 22px;
+}
+.sponsorship-benefit-grid h3 { font-size: 16px; }
+.sponsorship-benefit-grid p { color: var(--s-muted); font-size: 12px; line-height: 1.8; }
+.sponsorship-commitment {
+  background: #f8f6fc; padding: 80px 9%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center;
+}
+.sponsorship-commitment > div:first-child p {
+  color: var(--s-muted); line-height: 1.9; font-size: 14px;
+}
+.sponsorship-commitment-list p {
+  padding: 15px; border: 1px solid #ebe6f3;
+  background: white; border-radius: 8px; font-size: 13px;
+}
+.sponsorship-form-section {
+  padding: 85px 8%; display: grid;
+  grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start;
+}
+.sponsorship-form-intro > p {
+  color: var(--s-muted); line-height: 1.9; font-size: 14px;
+}
+.sponsorship-info {
+  background: var(--s-light); border-left: 3px solid var(--s-purple);
+  border-radius: 0 8px 8px 0; padding: 18px; margin-top: 25px;
+}
+.sponsorship-info strong { color: var(--s-purple); }
+.sponsorship-info p { color: #625e70; font-size: 12px; line-height: 1.8; margin-bottom: 0; }
+.sponsorship-form {
+  padding: 32px; border: 1px solid #eae6f1;
+  border-radius: 14px; box-shadow: 0 15px 40px #3020520a;
+}
+.sponsorship-form h3 { font-size: 23px; margin: 0 0 8px; }
+.sponsorship-form > p { color: var(--s-muted); font-size: 12px; }
+.sponsorship-form-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 19px; margin: 25px 0;
+}
+.sponsorship-form label {
+  display: flex; flex-direction: column; gap: 9px;
+  font-size: 12px; font-weight: 700;
+}
+.sponsorship-form input, .sponsorship-form select,
+.sponsorship-form textarea {
+  width: 100%; min-width: 0; padding: 13px;
+  border: 1px solid #e4e0eb; border-radius: 7px;
+  font: inherit; font-size: 13px; outline: none;
+  color: var(--s-dark); background: white;
+}
+.sponsorship-form input:focus, .sponsorship-form select:focus,
+.sponsorship-form textarea:focus {
+  border-color: var(--s-purple);
+  box-shadow: 0 0 0 3px #6541b818;
+}
+.sponsorship-full { grid-column: 1 / -1; }
+.sponsorship-submit { width: 100%; font-size: 14px; }
+.sponsorship-submit:disabled { opacity: .65; cursor: wait; }
+.sponsorship-form > small {
+  display: block; color: var(--s-muted);
+  font-size: 11px; line-height: 1.7; margin-top: 16px;
+}
+.sponsorship-result {
+  padding: 14px; margin-top: 16px; border-radius: 8px;
+  font-size: 13px; line-height: 1.6;
+}
+.sponsorship-result.success { background: #e9f8f0; color: #17633d; }
+.sponsorship-result.error { background: #fff0f0; color: #a32626; }
+.sponsorship-final {
+  padding: 80px 8%; text-align: center;
+  background: linear-gradient(140deg, #4b2d91, #704ec0); color: white;
+}
+.sponsorship-final .sponsorship-eyebrow { color: #f5d994; }
+.sponsorship-final p { color: #e8e0f8; line-height: 1.8; margin: 18px auto 27px; max-width: 600px; }
+.sponsorship-final > a { background: white; color: var(--s-purple); }
+.sponsorship-footer { padding: 42px 7%; text-align: center; border-top: 1px solid #eeeaf5; }
+.sponsorship-footer > a { color: var(--s-purple); font-size: 21px; font-weight: 900; }
+.sponsorship-footer p { color: var(--s-muted); font-size: 13px; }
+.sponsorship-footer div { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 20px 0; }
+.sponsorship-footer small { color: #9994a3; font-size: 11px; }
+
+@media (max-width: 850px) {
+  .sponsorship-hero, .sponsorship-form-section,
+  .sponsorship-commitment { grid-template-columns: 1fr; }
+  .sponsorship-grid { grid-template-columns: repeat(2, 1fr); }
+  .sponsorship-benefit-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .sponsorship-header { padding: 14px 5%; flex-wrap: wrap; }
+  .sponsorship-header nav {
+    order: 3; width: 100%; overflow-x: auto; gap: 17px; padding: 8px 0;
+  }
+  .sponsorship-header nav a { white-space: nowrap; }
+  .sponsorship-header-button { padding: 11px; font-size: 11px; }
+  .sponsorship-hero, .sponsorship-opportunities,
+  .sponsorship-benefits, .sponsorship-commitment,
+  .sponsorship-form-section { padding: 60px 6%; }
+  .sponsorship-grid, .sponsorship-benefit-grid,
+  .sponsorship-form-grid { grid-template-columns: 1fr; }
+  .sponsorship-full { grid-column: auto; }
+  .sponsorship-form { padding: 23px 18px; }
+}
