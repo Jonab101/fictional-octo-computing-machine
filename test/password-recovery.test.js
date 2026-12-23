@@ -65,8 +65,12 @@ async function reset(token, password = NEW_PASSWORD, confirmPassword = password)
 describe('Password recovery', () => {
   before(async () => {
     app.set('trust proxy', 'loopback');
-    await mongoose.connect(TEST_DATABASE_URI, { serverSelectionTimeoutMS: 3000 });
+    await mongoose.connect(process.env.TEST_MONGODB_URI || TEST_DATABASE_URI, { serverSelectionTimeoutMS: 3000 });
     connected = true;
+    const hello = await mongoose.connection.db.admin().command({ hello: 1 });
+    if (!hello.setName && hello.msg !== 'isdbgrid') {
+      throw new Error('Password recovery transaction tests require a MongoDB replica set or sharded deployment; found a standalone server.');
+    }
     await Promise.all([User.init(), AuthSession.init(), PasswordResetToken.init()]);
   });
 
@@ -127,6 +131,8 @@ describe('Password recovery', () => {
     const refreshedUser = await User.findById(user._id).select('+passwordHash');
     assert.notEqual(refreshedUser.passwordHash, NEW_PASSWORD);
     assert.equal(await bcrypt.compare(NEW_PASSWORD, refreshedUser.passwordHash), true);
+    assert.ok((await PasswordResetToken.findOne({ user: user._id })).usedAt);
+    assert.equal(await PasswordResetToken.countDocuments({ user: user._id, usedAt: null }), 0);
     assert.equal((await reset('A'.repeat(43))).status, 400);
   });
 
@@ -176,6 +182,53 @@ describe('Password recovery', () => {
     assert.equal((await request(app).post('/api/v1/auth/refresh').set('Cookie', cookie)).status, 401);
     assert.equal((await request(app).get('/api/v1/users/me')
       .set('Authorization', `Bearer ${login.body.data.accessToken}`)).status, 401);
+  });
+
+  async function assertFailedResetRollsBack(Model, method) {
+    const user = await createTestUser();
+    const login = await request(app).post('/api/v1/auth/login')
+      .send({ email: user.email, password: TEST_PASSWORD });
+    assert.equal(login.status, 200);
+    const token = await issueResetToken(user);
+    const sessionBefore = await AuthSession.findOne({ user: user._id, revokedAt: null }).lean();
+    const userBefore = await User.findById(user._id).select('+passwordHash').lean();
+    const tokenBefore = await PasswordResetToken.findOne({ user: user._id }).lean();
+
+    const original = Model[method];
+    Model[method] = async function (...args) {
+      await original.apply(this, args);
+      throw new Error('injected transaction operation failure');
+    };
+    let response;
+    try {
+      response = await reset(token);
+    } finally {
+      Model[method] = original;
+    }
+
+    assert.equal(response.status, 503);
+    const userAfter = await User.findById(user._id).select('+passwordHash').lean();
+    const tokenAfter = await PasswordResetToken.findById(tokenBefore._id).lean();
+    const sessionAfter = await AuthSession.findById(sessionBefore._id).lean();
+    assert.equal(userAfter.passwordHash, userBefore.passwordHash);
+    assert.equal(tokenAfter.usedAt, null);
+    assert.equal(sessionAfter.revokedAt, null);
+  }
+
+  it('rolls back token and session writes when the password update fails', async () => {
+    await assertFailedResetRollsBack(User, 'updateOne');
+  });
+
+  it('rolls back password and session writes when token consumption fails', async () => {
+    await assertFailedResetRollsBack(PasswordResetToken, 'findOneAndUpdate');
+  });
+
+  it('rolls back password and token writes when session revocation fails', async () => {
+    await assertFailedResetRollsBack(AuthSession, 'updateMany');
+  });
+
+  it('rolls back password, token consumption, and session writes when other-token invalidation fails', async () => {
+    await assertFailedResetRollsBack(PasswordResetToken, 'updateMany');
   });
 
   it('allows only one concurrent attempt to consume a reset token', async () => {

@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { randomBytes } from 'node:crypto';
+import mongoose from 'mongoose';
 import AuthSession from '../models/AuthSession.js';
 import EmailVerificationToken from '../models/EmailVerificationToken.js';
 import PasswordResetToken from '../models/PasswordResetToken.js';
@@ -392,6 +393,8 @@ function invalidPasswordResetResponse(res) {
   });
 }
 
+class InvalidPasswordResetTokenError extends Error {}
+
 export async function resetPassword(req, res) {
   const result = validateResetPasswordPayload(req.body);
   if (!result.success) {
@@ -402,47 +405,52 @@ export async function resetPassword(req, res) {
     });
   }
 
+  let session;
   try {
-    const now = new Date();
     const tokenHash = hashPasswordResetToken(result.data.token);
-    const candidate = await PasswordResetToken.findOne({
-      tokenHash,
-      usedAt: null,
-      expiresAt: { $gt: now },
-    }).select('_id user').lean();
-    if (!candidate) return invalidPasswordResetResponse(res);
+    session = await mongoose.startSession();
+    await session.withTransaction(async () => {
+      const candidate = await PasswordResetToken.findOne({
+        tokenHash,
+        usedAt: null,
+        expiresAt: { $gt: new Date() },
+      }).select('_id user').session(session).lean();
+      if (!candidate) throw new InvalidPasswordResetTokenError();
 
-    const user = await User.findOne({
-      _id: candidate.user,
-      emailVerified: true,
-      accountStatus: 'ACTIVE',
-    }).select('_id');
-    if (!user) return invalidPasswordResetResponse(res);
+      const user = await User.findOne({
+        _id: candidate.user,
+        emailVerified: true,
+        accountStatus: 'ACTIVE',
+      }).select('_id').session(session).lean();
+      if (!user) throw new InvalidPasswordResetTokenError();
 
-    const passwordHash = await bcrypt.hash(result.data.password, BCRYPT_ROUNDS);
-    const consumed = await PasswordResetToken.findOneAndUpdate({
-      _id: candidate._id,
-      tokenHash,
-      usedAt: null,
-      expiresAt: { $gt: new Date() },
-    }, {
-      $set: { usedAt: new Date() },
-    }, { returnDocument: 'after' });
-    if (!consumed) return invalidPasswordResetResponse(res);
+      const passwordHash = await bcrypt.hash(result.data.password, BCRYPT_ROUNDS);
+      const resetAt = new Date();
+      const consumed = await PasswordResetToken.findOneAndUpdate({
+        _id: candidate._id,
+        tokenHash,
+        usedAt: null,
+        expiresAt: { $gt: resetAt },
+      }, {
+        $set: { usedAt: resetAt },
+      }, { returnDocument: 'after', session }).lean();
+      if (!consumed) throw new InvalidPasswordResetTokenError();
 
-    const resetAt = new Date();
-    await AuthSession.updateMany({ user: consumed.user, revokedAt: null }, {
-      $set: { revokedAt: resetAt, revokedReason: 'PASSWORD_RESET' },
-    });
-    const updated = await User.updateOne({
-      _id: consumed.user,
-      emailVerified: true,
-      accountStatus: 'ACTIVE',
-    }, { $set: { passwordHash } });
-    if (updated.modifiedCount !== 1) return invalidPasswordResetResponse(res);
+      const updated = await User.updateOne({
+        _id: consumed.user,
+        emailVerified: true,
+        accountStatus: 'ACTIVE',
+      }, { $set: { passwordHash } }, { session });
+      if (updated.modifiedCount !== 1) throw new InvalidPasswordResetTokenError();
 
-    await PasswordResetToken.updateMany({ user: consumed.user, usedAt: null }, {
-      $set: { usedAt: resetAt },
+      await AuthSession.updateMany({ user: consumed.user, revokedAt: null }, {
+        $set: { revokedAt: resetAt, revokedReason: 'PASSWORD_RESET' },
+      }, { session });
+      await PasswordResetToken.updateMany({
+        user: consumed.user,
+        _id: { $ne: consumed._id },
+        usedAt: null,
+      }, { $set: { usedAt: resetAt } }, { session });
     });
 
     res.clearCookie(AUTH_CONFIG.cookie.name, AUTH_CONFIG.cookie);
@@ -451,11 +459,22 @@ export async function resetPassword(req, res) {
       message: 'Password reset successful. Please log in with your new password.',
       data: null,
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof InvalidPasswordResetTokenError) {
+      return invalidPasswordResetResponse(res);
+    }
     return res.status(503).json({
       success: false,
       message: 'Password reset is temporarily unavailable',
       errors: [],
     });
+  } finally {
+    if (session) {
+      try {
+        await session.endSession();
+      } catch {
+        // Do not replace the committed transaction response with cleanup errors.
+      }
+    }
   }
 }
